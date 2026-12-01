@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center_horizontal"
+            android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="20dp" android:paddingBottom="96dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/app_name" android:textSize="15sp" android:textStyle="bold"
+                android:letterSpacing="0.08" android:textColor="?attr/textSecondary" android:layout_marginBottom="24dp" />
+
+            <!-- Círculo de status: toque para iniciar/parar -->
+            <LinearLayout android:id="@+id/status_circle" android:layout_width="240dp" android:layout_height="240dp"
+                android:background="@drawable/ring_idle" android:orientation="vertical" android:gravity="center"
+                android:clickable="true" android:focusable="true" android:padding="28dp">
+                <TextView android:id="@+id/status_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:gravity="center" android:textSize="24sp" android:textStyle="bold"
+                    android:textColor="?android:attr/textColorPrimary" />
+                <TextView android:id="@+id/status_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:gravity="center" android:textSize="13sp" android:layout_marginTop="6dp"
+                    android:textColor="?attr/textSecondary" />
+                <TextView android:id="@+id/status_extra" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:gravity="center" android:textSize="12sp" android:layout_marginTop="8dp"
+                    android:fontFamily="monospace" android:textColor="@color/accent" />
+            </LinearLayout>
+
+            <!-- Modo: toque para trocar -->
+            <LinearLayout android:id="@+id/mode_box" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center_horizontal" android:layout_marginTop="28dp"
+                android:padding="12dp" android:background="@drawable/chip" android:clickable="true" android:focusable="true">
+                <TextView android:id="@+id/mode_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="22sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/tap_change_mode" android:textSize="13sp" android:layout_marginTop="2dp"
+                    android:textColor="?attr/textSecondary" />
+            </LinearLayout>
+
+            <!-- Dicas / falas -->
+            <LinearLayout android:id="@+id/tip_card" style="@style/Card" android:layout_marginTop="20dp"
+                android:minHeight="150dp" android:gravity="center" android:clickable="true" android:focusable="true">
+                <TextView android:id="@+id/tip_greeting" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?android:attr/textColorPrimary" />
+                <TextView android:id="@+id/tip_text" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:textSize="14sp" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp"
+                    android:textColor="?attr/textSecondary" />
+            </LinearLayout>
+
+            <!-- Detalhes técnicos (escondidos por padrão) -->
+            <TextView android:id="@+id/details_toggle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/show_details" android:textSize="13sp" android:padding="10dp"
+                android:textColor="@color/accent" />
+            <TextView android:id="@+id/stats" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:visibility="gone" android:background="@drawable/card" android:padding="14dp"
+                android:fontFamily="monospace" android:textSize="12sp" android:lineSpacingExtra="3dp"
+                android:textColor="?android:attr/textColorPrimary" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Engrenagem: Configurações -->
+    <ImageButton android:id="@+id/btn_settings" android:layout_width="60dp" android:layout_height="60dp"
+        android:layout_gravity="bottom|start" android:layout_margin="20dp" android:background="@drawable/round_btn"
+        android:src="@drawable/ic_settings" android:contentDescription="@string/settings" />
+</FrameLayout>

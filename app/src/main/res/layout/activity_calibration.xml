@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cal_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#FF101418" android:fitsSystemWindows="true">
+    <TextView android:id="@+id/cal_info" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:gravity="center" android:padding="24dp"
+        android:textSize="16sp" android:textColor="#FFFFFFFF" android:lineSpacingExtra="4dp" />
+    <Button android:id="@+id/cal_start" android:layout_width="match_parent" android:layout_height="56dp"
+        android:layout_gravity="bottom" android:layout_margin="24dp" android:background="@drawable/start_button"
+        android:text="@string/cal_start" android:textColor="#FFFFFFFF" android:textAllCaps="false"
+        android:textSize="16sp" android:stateListAnimator="@null" />
+</FrameLayout>

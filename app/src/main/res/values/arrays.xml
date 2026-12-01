@@ -1,0 +1,58 @@
+<resources>
+    <string-array name="theme_names"><item>Seguir o sistema</item><item>Claro</item><item>Escuro</item></string-array>
+    <string-array name="theme_values"><item>system</item><item>light</item><item>dark</item></string-array>
+
+    <string-array name="mode_names"><item>Jogo</item><item>Jogo leve</item><item>Equilibrado</item><item>Cinema</item><item>Economia</item><item>Personalizado</item></string-array>
+    <string-array name="mode_values"><item>game</item><item>game_lite</item><item>balanced</item><item>cinema</item><item>saver</item><item>custom</item></string-array>
+
+    <string-array name="res_names"><item>480p</item><item>540p</item><item>576p</item><item>720p (HD)</item><item>900p</item><item>1080p (Full HD)</item><item>1440p</item><item>Nativa da tela</item></string-array>
+    <string-array name="res_values"><item>480</item><item>540</item><item>576</item><item>720</item><item>900</item><item>1080</item><item>1440</item><item>0</item></string-array>
+
+    <string-array name="fps_names"><item>24 fps</item><item>30 fps</item><item>45 fps</item><item>60 fps</item><item>90 fps</item><item>120 fps</item></string-array>
+    <string-array name="fps_values"><item>24</item><item>30</item><item>45</item><item>60</item><item>90</item><item>120</item></string-array>
+
+    <string-array name="bitrate_names"><item>2 Mbps</item><item>3 Mbps</item><item>4 Mbps</item><item>6 Mbps</item><item>8 Mbps</item><item>10 Mbps</item><item>12 Mbps</item><item>14 Mbps</item><item>16 Mbps</item><item>20 Mbps</item><item>25 Mbps</item><item>30 Mbps</item></string-array>
+    <string-array name="bitrate_values"><item>2000</item><item>3000</item><item>4000</item><item>6000</item><item>8000</item><item>10000</item><item>12000</item><item>14000</item><item>16000</item><item>20000</item><item>25000</item><item>30000</item></string-array>
+
+    <string-array name="bmode_names"><item>CBR — constante (menor variação de atraso)</item><item>VBR — variável (melhor qualidade)</item><item>CQ — qualidade constante</item></string-array>
+    <string-array name="bmode_values"><item>cbr</item><item>vbr</item><item>cq</item></string-array>
+
+    <string-array name="codec_names"><item>H.264 / AVC (mais compatível)</item><item>H.265 / HEVC (só se o cabo suportar)</item></string-array>
+    <string-array name="codec_values"><item>h264</item><item>hevc</item></string-array>
+
+    <string-array name="profile_names"><item>Automático</item><item>Baseline (mais rápido)</item><item>Main</item><item>High (mais qualidade)</item></string-array>
+    <string-array name="profile_values"><item>auto</item><item>baseline</item><item>main</item><item>high</item></string-array>
+
+    <string-array name="iframe_names"><item>1 s</item><item>2 s</item><item>3 s</item><item>5 s</item><item>10 s</item><item>30 s</item></string-array>
+    <string-array name="iframe_values"><item>1</item><item>2</item><item>3</item><item>5</item><item>10</item><item>30</item></string-array>
+
+    <string-array name="orient_names"><item>Sempre paisagem (jogos, sem reiniciar ao girar)</item><item>Automática (segue o celular)</item></string-array>
+    <string-array name="orient_values"><item>landscape</item><item>auto</item></string-array>
+
+    <string-array name="dpi_names"><item>75% (interface maior na TV)</item><item>100%</item><item>125% (mais conteúdo)</item></string-array>
+    <string-array name="dpi_values"><item>75</item><item>100</item><item>125</item></string-array>
+
+    <string-array name="queue_names"><item>1 quadro (mínimo atraso)</item><item>2 quadros</item><item>3 quadros</item><item>4 quadros (mais estável)</item></string-array>
+    <string-array name="queue_values"><item>1</item><item>2</item><item>3</item><item>4</item></string-array>
+
+    <string-array name="repeat_names"><item>Desligado</item><item>33 ms</item><item>50 ms</item><item>100 ms</item><item>200 ms</item><item>500 ms</item></string-array>
+    <string-array name="repeat_values"><item>0</item><item>33</item><item>50</item><item>100</item><item>200</item><item>500</item></string-array>
+
+    <string-array name="protocol_names"><item>Automático (recomendado)</item><item>LD39 / LD29 (onebit)</item><item>H.264 puro (Annex-B)</item><item>Tamanho + quadro (4 bytes)</item><item>Cabeçalho LDMV 16 bytes</item></string-array>
+    <string-array name="protocol_values"><item>auto</item><item>onebit</item><item>raw</item><item>len</item><item>framed</item></string-array>
+
+    <string-array name="chunk_names"><item>Quadro inteiro</item><item>4 KB</item><item>16 KB</item><item>64 KB</item><item>256 KB</item></string-array>
+    <string-array name="chunk_values"><item>0</item><item>4</item><item>16</item><item>64</item><item>256</item></string-array>
+    <string-array name="ob_fps_names"><item>Automático (o FPS do modo escolhido)</item><item>30 fps</item><item>50 fps</item><item>60 fps</item></string-array>
+    <string-array name="ob_fps_values"><item>auto</item><item>30</item><item>50</item><item>60</item></string-array>
+    <string-array name="ob_gop_names"><item>1 s (igual ao app original)</item><item>2 s (recomendado)</item><item>5 s (menos picos de dados)</item></string-array>
+    <string-array name="ob_gop_values"><item>1</item><item>2</item><item>5</item></string-array>
+    <string-array name="flow_names"><item>Fluida (intra-refresh, sem picos, recomendado)</item><item>Clássica (quadro completo periódico, igual ao original)</item></string-array>
+    <string-array name="flow_values"><item>smooth</item><item>keyframes</item></string-array>
+    <string-array name="base_names"><item>Jogo</item><item>Jogo leve</item><item>Equilibrado</item><item>Cinema</item><item>Economia</item></string-array>
+    <string-array name="base_values"><item>game</item><item>game_lite</item><item>balanced</item><item>cinema</item><item>saver</item></string-array>
+    <string-array name="ob_profile_names"><item>Baseline (mais compatível)</item><item>Main (≈10–15% mais qualidade pelo mesmo bitrate)</item><item>High (máxima compressão)</item></string-array>
+    <string-array name="ob_profile_values"><item>baseline</item><item>main</item><item>high</item></string-array>
+    <string-array name="tvres_names"><item>Automática (1080p 60 Hz)</item><item>720p · 60 Hz</item><item>720p · 50 Hz</item><item>1080p · 24 Hz</item><item>1080p · 50 Hz</item><item>1080p · 60 Hz</item><item>4K · 24 Hz (se a TV aceitar)</item><item>4K · 25 Hz (se a TV aceitar)</item><item>4K · 30 Hz (se a TV aceitar)</item><item>4096×2160 · 24 Hz (se a TV aceitar)</item></string-array>
+    <string-array name="tvres_values"><item>auto</item><item>0</item><item>1</item><item>2</item><item>3</item><item>4</item><item>5</item><item>6</item><item>7</item><item>8</item></string-array>
+</resources>

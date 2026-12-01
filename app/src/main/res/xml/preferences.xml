@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="Atalhos">
+        <Preference android:key="go_custom" android:title="✏️ Personalizar modo"
+            android:summary="Ajuste resolução, fps, qualidade e latência, e salve como perfil." />
+        <SwitchPreference android:key="latency_overlay" android:title="⏱️ Medidor de latência na tela"
+            android:summary="Janelinha flutuante com os ms (Geral, Celular, Cabo, TV) por cima de qualquer jogo ou app."
+            android:defaultValue="false" />
+        <Preference android:key="go_calibrate" android:title="📷 Calibrar com a câmera"
+            android:summary="Mede o atraso total até a TV apontando a câmera traseira para ela (com o espelhamento ligado)." />
+        <Preference android:key="go_diag" android:title="🩺 Diagnóstico"
+            android:summary="Cabo detectado, codificador, log da sessão (copie e envie quando algo der errado)." />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Aparência">
+        <ListPreference android:key="theme" android:title="Tema" android:summary="%s"
+            android:defaultValue="system" android:entries="@array/theme_names" android:entryValues="@array/theme_values" />
+    </PreferenceCategory>
+
+
+    <PreferenceCategory android:title="Modos">
+        <Preference android:key="mode_slots" android:title="Aba de modos"
+            android:summary="Troque os 5 modos da tela inicial pelos seus perfis salvos (os padrões ficam guardados)">
+            <intent android:targetPackage="com.ldmirror.app"
+                android:targetClass="com.ldmirror.app.ui.ModeSlotsActivity" />
+        </Preference>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="TV">
+        <SwitchPreference android:key="show_notifications" android:title="Mostrar notificações ao espelhar"
+            android:summary="Android 15+: libera as notificações durante o espelhamento (requer a permissão concedida via computador; veja o aviso na tela inicial)."
+            android:defaultValue="true" />
+        <Preference android:key="notif_help" android:title="Notificações durante o espelhamento (opcional)"
+            android:summary="O Android 15+ esconde as notificações ao espelhar. Toque para liberar com root, ADB ou pelo tutorial.">
+            <intent android:targetPackage="com.ldmirror.app"
+                android:targetClass="com.ldmirror.app.ui.NotificationsHelpActivity" />
+        </Preference>
+        <EditTextPreference android:key="tv_lag_ms" android:title="Atraso da TV (ms, opcional)"
+            android:summary="Se souber o atraso da sua TV (manual ou sites de teste; Modo Jogo costuma ficar em 10–30 ms), informe para o medidor separar Cabo e TV."
+            android:inputType="number" android:defaultValue="" />
+        <ListPreference android:key="tv_output_res" android:title="Resolução na TV" android:summary="%s\nSinal HDMI que o cabo manda para a TV (igual ao app oficial). Automática = 1080p 60 Hz. O fps do vídeo acompanha a frequência (60 Hz → 60/30 fps, 50 Hz → 50/25) para o movimento ficar uniforme."
+            android:defaultValue="auto" android:entries="@array/tvres_names" android:entryValues="@array/tvres_values" />
+        <SwitchPreference android:key="tv_fullscreen" android:title="Tela cheia na TV"
+            android:summary="Em paisagem preenche a TV inteira sem cortar nada (a imagem é esticada pela GPU do celular até 16:9). Desligado: proporção original com faixas pretas. Em pé nunca fica achatado."
+            android:defaultValue="false" />
+    </PreferenceCategory>
+
+
+
+    <PreferenceCategory android:title="Cabo USB (LD39 / LD29)">
+        <ListPreference android:key="protocol" android:title="Protocolo do cabo" android:summary="%s"
+            android:defaultValue="auto" android:entries="@array/protocol_names" android:entryValues="@array/protocol_values" />
+        <ListPreference android:key="usb_chunk" android:title="Tamanho de bloco USB" android:summary="%s"
+            android:defaultValue="16" android:entries="@array/chunk_names" android:entryValues="@array/chunk_values" />
+        <SwitchPreference android:key="prepend_config" android:title="SPS/PPS em cada quadro-chave"
+            android:summary="Permite que o cabo se recupere sozinho após uma falha." android:defaultValue="true" />
+        <EditTextPreference android:key="net_host" android:title="Endereço IP do cabo (Ancoragem USB)"
+            android:summary="Só para cabos que usam rede USB. Deixe vazio para modo USB direto. Preenchido pela busca no Diagnóstico."
+            android:inputType="text" android:defaultValue="" />
+        <EditTextPreference android:key="net_port" android:title="Porta do cabo"
+            android:inputType="number" android:defaultValue="7236" />
+        <SwitchPreference android:key="auto_start" android:title="Iniciar ao conectar o cabo"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,169 @@
+<resources>
+    <string name="app_name">LD Mirror</string>
+    <string name="tagline">Espelhamento via cabo LD39 / LD29 · baixa latência</string>
+    <string name="channel_name">Espelhamento</string>
+    <string name="notif_title">Espelhando a tela no cabo</string>
+    <string name="start">Iniciar espelhamento</string>
+    <string name="stop">Parar</string>
+    <string name="cable_connected">Cabo conectado: %1$s</string>
+    <string name="cable_none">Nenhum cabo detectado. Conecte o LD39 / LD29 e a TV.</string>
+    <string name="mode_title">Modo</string>
+    <string name="stats_title">Desempenho em tempo real</string>
+    <string name="settings">Configurações</string>
+    <string name="diagnostics">Diagnóstico</string>
+    <string name="usb_denied">Permissão do cabo USB negada.</string>
+    <string name="capture_denied">Compartilhamento de tela não autorizado.</string>
+    <string name="no_cable_title">Cabo não detectado</string>
+    <string name="no_cable_msg">O app procurou o cabo de 3 formas (modo acessório USB, dispositivo USB/OTG e rede da Ancoragem USB) e não achou nenhuma.\n\nVerifique:\n1. O cabo USB de energia do LD39/LD29 está ligado a um carregador de tomada (5V/1A ou mais). Sem energia, o cabo não liga.\n2. A TV está na entrada HDMI certa e mostra a tela de espera do cabo.\n3. Puxe a barra de notificações: se aparecer \"Uso do USB\", escolha \"Transferência de arquivos\" ou \"Ancoragem USB\".\n4. Ative Configurações → Rede → Ancoragem USB (Roteador USB). Muitos cabos LD39 usam esse modo no Android.\n5. Se o app Mirrors original estiver instalado, ele pode estar segurando o cabo. Feche-o ou remova os padrões dele.\n\nDepois abra Diagnóstico e toque em Copiar para enviar as informações.</string>
+    <string name="open_tethering">Ancoragem USB</string>
+    <string name="cable_usbdev">Cabo USB (OTG): %1$s</string>
+    <string name="cable_network">Rede USB ativa: %1$s (%2$s)</string>
+    <string name="net_found_title">Rede USB detectada</string>
+    <string name="net_found_msg">A Ancoragem USB está ativa (%1$s, IP do celular %2$s), mas o endereço do cabo ainda não é conhecido.\n\nAbra Diagnóstico e toque em \"Procurar cabo na rede USB\". O endereço encontrado é salvo automaticamente.</string>
+    <string name="starting">Iniciando… (toque para parar)</string>
+    <string name="starting_hint">Conectando ao cabo e iniciando o codificador…</string>
+    <string name="reconnecting_hint">O cabo parou de responder. Reconectando automaticamente (a captura de tela continua)…\n\nSe demorar, confira o cabo de energia do LD39/LD29.</string>
+    <string name="fullscreen_title">⛶  Tela cheia na TV</string>
+    <string name="fullscreen_desc">Em paisagem, preenche a TV inteira (estica levemente). Em pé a imagem nunca fica achatada.</string>
+    <string name="choose_device">Qual destes é o cabo HDMI?</string>
+    <string name="scan">Procurar cabo na rede USB</string>
+    <string name="test_mode">Modo teste</string>
+    <string name="idle_hint">Pronto. Escolha um modo e toque em Iniciar.\n\nDica: ative o \"Modo Jogo\" da sua TV (corta 30–100 ms de atraso da própria TV).\n\nDica: no modo Jogo a fila é de 1 quadro. Se o USB atrasar, o quadro é descartado em vez de acumular atraso.</string>
+    <string name="last_stop">Parado: %1$s</string>
+    <string name="stats_fmt">Destino: %1$s\nResolução: %2$s\nQuadros/s enviados: %3$.1f\nTaxa real: %4$.2f Mbps (alvo %5$.1f)\nAtraso no celular (captura→cabo): %6$.1f ms\nTempo de envio USB: %7$.1f ms\nFila: %8$d · descartados: %9$d · chave: %10$d\nCodificador: %11$s\nNúcleos rápidos (hint): %12$s</string>
+    <string name="mode_game">🎮  Jogo — qualidade boa, latência mínima
+720p HD · 60fps · 8 Mbps · cai p/ 576p sozinho em cena pesada</string>
+    <string name="mode_game_lite">⚡  Jogo leve — jogos muito pesados
+576p · 60fps · 4 Mbps</string>
+    <string name="mode_balanced">⚖️  Equilibrado — jogo com mais nitidez
+720p HD · 60fps · 10 Mbps</string>
+    <string name="mode_cinema">🎬  Cinema — máxima qualidade
+1080p Full HD · 30fps · 25 Mbps · buffer maior</string>
+    <string name="mode_saver">🔋  Economia / Apresentação
+576p · 30fps · 3 Mbps</string>
+    <string name="mode_custom">🛠️  Personalizado\nToque no lápis para ajustar</string>
+    <string name="customize">Personalizar</string>
+    <string name="tap_change_mode">Toque para mudar o modo</string>
+    <string name="mode_label">Modo: %1$s</string>
+    <string name="choose_mode">Escolha o modo</string>
+    <string name="edit_custom">✏️ Personalizar</string>
+    <string name="organize_modes">Organizar</string>
+    <string name="show_details">Ver detalhes técnicos</string>
+    <string name="hide_details">Esconder detalhes</string>
+    <string name="st_disconnected">Não\nconectado</string>
+    <string name="st_plug">Conecte o cabo LD39/LD29\ne toque aqui</string>
+    <string name="st_connected">Conectado</string>
+    <string name="st_tap_start">Toque para começar</string>
+    <string name="st_starting">Iniciando…</string>
+    <string name="st_tap_cancel">Toque para cancelar</string>
+    <string name="st_live">Na TV</string>
+    <string name="st_tap_stop">Toque para parar</string>
+    <string name="st_reconnecting">Reconectando…</string>
+    <string name="status_extra_fmt">%1$s · %2$.0f fps\n%3$.0f ms no celular</string>
+    <string name="tip_stopped_title">A transmissão parou</string>
+    <string name="tip_notice_title">Ajuste automático ✅</string>
+    <string name="greet_morning">Bom dia! ☀️ Mais uma jogatina?</string>
+    <string name="greet_afternoon">Boa tarde! 🎮 Bora jogar ou assistir algo?</string>
+    <string name="greet_evening">Boa noite! 🍿 Hora do filme ou da partida?</string>
+    <string name="greet_night">Madrugada gamer? 🌙 Bora!</string>
+    <string name="greet_cinema">Vamos assistir? 🎬</string>
+    <string name="lat_title">⏱️  Medidor de latência</string>
+    <string name="lat_desc">Janelinha flutuante com os ms (Geral, Celular, Cabo, TV) por cima de qualquer jogo ou app. O Celular é medido ao vivo; Cabo e TV vêm da calibração com a câmera.</string>
+    <string name="lat_calibrate">Calibrar com a câmera</string>
+    <string name="lat_need_overlay">Permita \"Exibir sobre outros apps\" para o LD Mirror e volte.</string>
+    <string name="cal_start">Começar medição</string>
+    <string name="cal_again">Medir de novo</string>
+    <string name="cal_intro">Calibração do atraso total\n\n1. Deixe o espelhamento ligado e a TV mostrando esta tela.\n2. Vire o celular com a CÂMERA TRASEIRA apontada para o centro da TV (30 cm–1 m).\n3. Toque em Começar. A tela vai piscar preto/branco; mantenha a câmera parada até terminar (12 medidas, ~10 s).\n\nDica: ambiente com a luz apagada mede melhor.</string>
+    <string name="cal_need_mirror">Inicie o espelhamento primeiro (a TV precisa mostrar a tela do celular) e abra esta calibração de novo.</string>
+    <string name="cal_no_camera">Não foi possível usar a câmera (permissão negada ou câmera ocupada).</string>
+    <string name="cal_aim">Aponte a câmera traseira para o CENTRO da TV…</string>
+    <string name="cal_running">Medindo… %1$d de %2$d\nMantenha a câmera apontada para a TV.</string>
+    <string name="cal_done">✅ Atraso total: %1$d ms\n\nCelular: %2$d ms (no momento)\n%3$s\n\nA janelinha flutuante passa a mostrar o Geral = cabo/TV calibrados + celular ao vivo.</string>
+    <string name="cal_split">Cabo: %1$d ms (estimado)\nTV: %2$d ms (informado)</string>
+    <string name="cal_joined">Cabo + TV: %1$d ms\n(para separar, informe o atraso da TV em Configurações → TV)</string>
+    <string name="slots_title">Aba de modos</string>
+    <string name="slots_intro">A tela inicial tem 5 posições de modo. Troque qualquer uma por um perfil que você salvou (ex.: ⭐ Minecraft). Os 5 modos padrão nunca são apagados: \"Restaurar padrão\" sempre traz o original de volta. Dica: toque longo num modo da tela inicial abre esta tela.</string>
+    <string name="slot_title">Posição %1$d · %2$s</string>
+    <string name="slot_is_default">Modo padrão desta posição</string>
+    <string name="slot_default_saved">Padrão guardado: %1$s</string>
+    <string name="slot_change">Trocar</string>
+    <string name="slot_restore">Restaurar padrão</string>
+    <string name="slot_restored">Posição %1$d voltou para %2$s</string>
+    <string name="slot_changed">Posição %1$d agora mostra %2$s</string>
+    <string name="slot_choose_title">O que mostrar na posição %1$d?</string>
+    <string name="slot_opt_default">%1$s (padrão desta posição)</string>
+    <string name="slot_no_profiles">Você ainda não salvou perfis. Crie em Personalizar (lápis ✏️) → Salvar personalização.</string>
+    <string name="profiles_title">Perfis salvos</string>
+    <string name="profiles_empty">Nenhum perfil salvo ainda. Toque no lápis ✏️ do Personalizado, ajuste e use \"💾 Salvar personalização\".</string>
+    <string name="profile_in_tab">Na aba de modos: posição %1$s</string>
+    <string name="profile_not_in_tab">Fora da aba de modos (use \"Trocar\" numa posição acima)</string>
+    <string name="user_profile_label">⭐  %1$s\nPerfil salvo</string>
+    <string name="pm_rename">Renomear</string>
+    <string name="pm_update">Atualizar com os ajustes atuais</string>
+    <string name="pm_delete">Excluir</string>
+    <string name="pm_updated">Perfil \"%1$s\" atualizado</string>
+    <string name="pm_delete_confirm">Excluir o perfil \"%1$s\"? Os modos padrão não são afetados.</string>
+    <string name="save_profile_title">Salvar personalização</string>
+    <string name="save_profile_hint">Nome (ex.: Minecraft, FPS competitivo)</string>
+    <string name="profile_saved">Perfil \"%1$s\" salvo e em uso. Para colocá-lo na tela inicial: Configurações → Aba de modos.</string>
+    <string name="profile_overwrite">Já existe um perfil \"%1$s\". Substituir pelos ajustes atuais?</string>
+    <string name="notif_card">🔔 O Android esconde as notificações enquanto a tela é compartilhada.</string>
+    <string name="notif_card_action">CORRIGIR</string>
+    <string name="notif_dialog_title">Mostrar notificações durante o espelhamento</string>
+    <string name="notif_dialog_msg">Desde o Android 15, o sistema esconde as notificações enquanto a tela inteira é compartilhada (proteção de privacidade). Um app comum não pode desligar isso sozinho. Há duas formas:\n\n&lt;b&gt;1. Pelo celular (uma vez)&lt;/b&gt;\nAtive as Opções do desenvolvedor (Configurações → Sobre o telefone → toque 7× em \"Número da versão\"). Depois, em Opções do desenvolvedor, ligue &lt;b&gt;\"Desativar proteções de compartilhamento de tela\"&lt;/b&gt;.\n\n&lt;b&gt;2. Automático (pelo computador, uma vez)&lt;/b&gt;\nCom a depuração USB ligada, rode no computador:\n&lt;tt&gt;%1$s&lt;/tt&gt;\nO LD Mirror passa a liberar as notificações só enquanto espelha e restaura a proteção ao parar.</string>
+    <string name="nh_title">🔔 Notificações durante o espelhamento</string>
+    <string name="nh_intro">Desde o Android 15, o sistema esconde as notificações enquanto a tela inteira é compartilhada. Escolha uma das formas abaixo para liberar. As três primeiras são automáticas: o LD Mirror libera só enquanto espelha e devolve a proteção ao parar.</string>
+    <string name="nh_check">Verificar novamente</string>
+    <string name="nh_state_na">✅ Seu Android não esconde as notificações. Nada a fazer.</string>
+    <string name="nh_state_auto">✅ Tudo certo: o LD Mirror tem a permissão e libera as notificações sozinho enquanto espelha.</string>
+    <string name="nh_state_manual_ok">✅ Tudo certo: a proteção de compartilhamento já está desativada no sistema.</string>
+    <string name="nh_state_hidden">⚠️ As notificações ficam ocultas durante o espelhamento. Use uma das opções abaixo.</string>
+    <string name="nh_sec_root">1 · Com root (1 toque)</string>
+    <string name="nh_root_text">Se o seu celular tem root (Magisk, KernelSU, APatch…), toque abaixo e &lt;b&gt;permita&lt;/b&gt; o pedido de superusuário. O LD Mirror concede a permissão a si mesmo e pronto.</string>
+    <string name="nh_root_btn">Conceder com root</string>
+    <string name="nh_root_none">Root não encontrado neste celular</string>
+    <string name="nh_root_wait">Aguardando o superusuário… permita o pedido que apareceu.</string>
+    <string name="nh_root_ok">Permissão concedida com root!</string>
+    <string name="nh_root_fail">Root não concedido. Se o pedido do Magisk não apareceu: abra o Magisk → Superusuário e libere o LD Mirror (no KernelSU/APatch, libere o app no gerenciador) e toque de novo. O motivo fica no Diagnóstico.</string>
+    <string name="nh_sec_usb">2 · Pelo computador com cabo USB (uma vez)</string>
+    <string name="nh_adb_usb">&lt;b&gt;1.&lt;/b&gt; Ative as Opções do desenvolvedor (veja a opção 4, passos 1–2).&lt;br/&gt;&lt;b&gt;2.&lt;/b&gt; Em &lt;b&gt;Opções do desenvolvedor&lt;/b&gt;, ligue &lt;b&gt;Depuração USB&lt;/b&gt;.&lt;br/&gt;&lt;b&gt;3.&lt;/b&gt; No computador, instale as &lt;b&gt;Android Platform Tools&lt;/b&gt; (adb) do site oficial do Android.&lt;br/&gt;&lt;b&gt;4.&lt;/b&gt; Ligue o celular ao computador com cabo USB e aceite \"Permitir depuração USB\".&lt;br/&gt;&lt;b&gt;5.&lt;/b&gt; No terminal do computador, rode:&lt;br/&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br/&gt;&lt;b&gt;6.&lt;/b&gt; Volte aqui e toque em &lt;b&gt;Verificar novamente&lt;/b&gt;. Depois pode desligar a depuração USB; a permissão continua.</string>
+    <string name="nh_sec_wifi">3 · Pelo computador via Wi-Fi, sem cabo (uma vez)</string>
+    <string name="nh_adb_wifi">Celular e computador na &lt;b&gt;mesma rede Wi-Fi&lt;/b&gt;.&lt;br/&gt;&lt;b&gt;1.&lt;/b&gt; Em &lt;b&gt;Opções do desenvolvedor&lt;/b&gt;, ligue &lt;b&gt;Depuração por Wi-Fi&lt;/b&gt; e toque nela.&lt;br/&gt;&lt;b&gt;2.&lt;/b&gt; Toque em &lt;b&gt;Parear dispositivo com código de pareamento&lt;/b&gt;. Anote o &lt;b&gt;IP:porta&lt;/b&gt; e o &lt;b&gt;código&lt;/b&gt; mostrados.&lt;br/&gt;&lt;b&gt;3.&lt;/b&gt; No computador: &lt;tt&gt;adb pair IP:PORTA&lt;/tt&gt; e digite o código.&lt;br/&gt;&lt;b&gt;4.&lt;/b&gt; Na tela \"Depuração por Wi-Fi\" aparece outro &lt;b&gt;IP:porta&lt;/b&gt; (o principal). No computador: &lt;tt&gt;adb connect IP:PORTA&lt;/tt&gt;&lt;br/&gt;&lt;b&gt;5.&lt;/b&gt; Rode: &lt;tt&gt;%1$s&lt;/tt&gt;&lt;br/&gt;&lt;b&gt;6.&lt;/b&gt; Volte aqui e toque em &lt;b&gt;Verificar novamente&lt;/b&gt;.</string>
+    <string name="nh_sec_manual">4 · Sem dar permissão (manual, pelo próprio celular)</string>
+    <string name="nh_manual">Assim o app não precisa de nenhuma permissão; a proteção fica desligada no sistema (as notificações também aparecem na TV ao abrir a barra).&lt;br/&gt;&lt;b&gt;1.&lt;/b&gt; Abra &lt;b&gt;Sobre o telefone&lt;/b&gt; (botão abaixo).&lt;br/&gt;&lt;b&gt;2.&lt;/b&gt; Toque &lt;b&gt;7 vezes&lt;/b&gt; em &lt;b&gt;Número da versão&lt;/b&gt; (no Motorola: &lt;i&gt;Sobre o telefone → Número da versão&lt;/i&gt;) até aparecer \"Você é um desenvolvedor\".&lt;br/&gt;&lt;b&gt;3.&lt;/b&gt; Abra &lt;b&gt;Opções do desenvolvedor&lt;/b&gt; (botão abaixo; ou Configurações → Sistema → Opções do desenvolvedor).&lt;br/&gt;&lt;b&gt;4.&lt;/b&gt; Procure &lt;b&gt;Desativar proteções de compartilhamento de tela&lt;/b&gt; (use a lupa e digite \"compartilhamento\") e &lt;b&gt;ligue&lt;/b&gt;.&lt;br/&gt;&lt;b&gt;5.&lt;/b&gt; Volte aqui e toque em &lt;b&gt;Verificar novamente&lt;/b&gt;.</string>
+    <string name="nh_root_fail_title">O root não liberou</string>
+    <string name="nh_root_why_denied">O Magisk respondeu NEGANDO sem mostrar a janela. Isso acontece quando ele já guardou \"Negar\" para o LD Mirror (por exemplo, se um pedido anterior expirou) ou quando a resposta automática está em \"Negar\".\n\nNo Magisk:\n1. Aba Superusuário → ligue o LD Mirror.\n2. Configurações → Resposta automática → \"Perguntar\".\nDepois toque em \"Conceder com root\" de novo.</string>
+    <string name="nh_root_why_timeout">A janela de superusuário apareceu mas não foi respondida a tempo. Toque de novo e escolha \"Permitir\" (ou \"Sempre\").</string>
+    <string name="nh_root_why_nosu">Nenhum \"su\" foi encontrado: este celular parece não ter root ativo para apps. No Magisk, confira em Configurações → \"Acesso de superusuário\" = \"Apps e ADB\". No KernelSU/APatch, libere o LD Mirror no gerenciador.</string>
+    <string name="nh_root_detail">Resposta do sistema:</string>
+    <string name="nh_open_magisk">Abrir Magisk</string>
+    <string name="nh_magisk_missing">App do Magisk não encontrado (pode estar oculto). Abra-o pela tela inicial.</string>
+    <string name="nh_about_btn">Sobre o telefone</string>
+    <string name="nh_dev_btn">Opções do desenvolvedor</string>
+    <string name="open_dev_options">Abrir opções do desenvolvedor</string>
+    <string name="copy_command">Copiar comando</string>
+    <string name="command_copied">Comando copiado</string>
+    <string name="current_mode">Modo atual:</string>
+    <string name="mode_state_live">● na TV</string>
+    <string name="mode_state_ready">ao iniciar</string>
+    <string name="mode_applied_live">Modo %1$s aplicado na TV</string>
+    <string name="mode_applied_idle">Modo %1$s selecionado. Será usado ao iniciar.</string>
+    <string name="custom_applied_live">Personalização aplicada na TV</string>
+    <string name="custom_applied_idle">Personalização salva. Será usada ao iniciar.</string>
+    <string name="customize_hint">Ajustes do modo Personalizado. Valem na próxima vez que iniciar.</string>
+    <string name="refresh">Atualizar</string>
+    <string name="copy">Copiar</string>
+    <string name="clear_log">Limpar</string>
+    <string-array name="tips">
+        <item>Toque no círculo para começar ou parar o espelhamento.</item>
+        <item>Ative o \"Modo Jogo\" da sua TV: costuma cortar 30–100 ms de atraso.</item>
+        <item>🎮 Jogo = menos atraso · 🎬 Cinema = máxima qualidade para filmes.</item>
+        <item>Jogo pesado? O app baixa a resolução sozinho para não atrasar.</item>
+        <item>Toque segurado em \"Modo\" abre a Aba de modos para trocar pelos seus perfis.</item>
+        <item>Quer ver os milissegundos? Ligue o Medidor de latência nas Configurações (⚙️).</item>
+        <item>Tela cheia preenche a TV inteira, sem cortar nada. Fica em Configurações → TV.</item>
+        <item>Crie seu modo: Modo → ✏️ Personalizar → 💾 Salvar personalização.</item>
+        <item>Use um carregador de tomada bom no cabo LD39/LD29 para a imagem não falhar.</item>
+        <item>Notificações sumiram ao espelhar? Veja Configurações → TV → Notificações.</item>
+    </string-array>
+</resources>

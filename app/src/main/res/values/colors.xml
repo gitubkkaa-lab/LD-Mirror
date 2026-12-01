@@ -1,0 +1,20 @@
+<resources>
+    <color name="accent">#FF2F80ED</color>
+    <color name="accent_dark">#FF1B5FBF</color>
+    <color name="danger">#FFE5484D</color>
+    <color name="ok">#FF30A46C</color>
+    <color name="off">#FF8B8D98</color>
+    <color name="bg_dark">#FF0E1116</color>
+    <color name="card_dark">#FF181C23</color>
+    <color name="chip_dark">#FF20252E</color>
+    <color name="stroke_dark">#FF2C323D</color>
+    <color name="text_dark">#FFECEEF2</color>
+    <color name="text2_dark">#FF9BA1AD</color>
+    <color name="bg_light">#FFF4F6FA</color>
+    <color name="card_light">#FFFFFFFF</color>
+    <color name="chip_light">#FFEEF1F6</color>
+    <color name="stroke_light">#FFD9DEE7</color>
+    <color name="text_light">#FF12151B</color>
+    <color name="text2_light">#FF5B6270</color>
+    <color name="warn">#FFF5A524</color>
+</resources>

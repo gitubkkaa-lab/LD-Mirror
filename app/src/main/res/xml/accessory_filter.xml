@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filtro aberto: aceita qualquer acessório USB (os cabos LD39/LD29 usam nomes de
+     fabricante variados conforme o lote). A tela de Diagnóstico mostra os dados reais. -->
+<resources>
+    <usb-accessory />
+</resources>

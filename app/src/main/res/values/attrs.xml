@@ -1,0 +1,6 @@
+<resources>
+    <attr name="cardColor" format="color" />
+    <attr name="textSecondary" format="color" />
+    <attr name="chipColor" format="color" />
+    <attr name="strokeColor" format="color" />
+</resources>

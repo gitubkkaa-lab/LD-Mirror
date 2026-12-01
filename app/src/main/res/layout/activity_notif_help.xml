@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/nh_title" android:textSize="22sp" android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/nh_intro" android:textSize="13sp" android:layout_marginTop="6dp"
+            android:layout_marginBottom="12dp" android:textColor="?attr/textSecondary" />
+
+        <LinearLayout style="@style/Card">
+            <TextView android:id="@+id/nh_status" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold"
+                android:textColor="?android:attr/textColorPrimary" />
+            <Button android:id="@+id/nh_check" style="@style/FlatButton" android:layout_width="match_parent"
+                android:layout_weight="0" android:layout_marginTop="10dp" android:text="@string/nh_check" />
+        </LinearLayout>
+
+        <TextView style="@style/SectionTitle" android:text="@string/nh_sec_root" />
+        <LinearLayout style="@style/Card">
+            <TextView android:id="@+id/nh_root_text" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="13sp" android:lineSpacingExtra="3dp"
+                android:textColor="?android:attr/textColorPrimary" />
+            <Button android:id="@+id/nh_root_btn" style="@style/FlatButton" android:layout_width="match_parent"
+                android:layout_weight="0" android:layout_marginTop="10dp" />
+        </LinearLayout>
+
+        <TextView style="@style/SectionTitle" android:text="@string/nh_sec_usb" />
+        <LinearLayout style="@style/Card">
+            <TextView android:id="@+id/nh_adb_usb" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="13sp" android:lineSpacingExtra="3dp"
+                android:textIsSelectable="true" android:textColor="?android:attr/textColorPrimary" />
+            <Button android:id="@+id/nh_copy1" style="@style/FlatButton" android:layout_width="match_parent"
+                android:layout_weight="0" android:layout_marginTop="10dp" android:text="@string/copy_command" />
+        </LinearLayout>
+
+        <TextView style="@style/SectionTitle" android:text="@string/nh_sec_wifi" />
+        <LinearLayout style="@style/Card">
+            <TextView android:id="@+id/nh_adb_wifi" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="13sp" android:lineSpacingExtra="3dp"
+                android:textIsSelectable="true" android:textColor="?android:attr/textColorPrimary" />
+            <Button android:id="@+id/nh_copy2" style="@style/FlatButton" android:layout_width="match_parent"
+                android:layout_weight="0" android:layout_marginTop="10dp" android:text="@string/copy_command" />
+        </LinearLayout>
+
+        <TextView style="@style/SectionTitle" android:text="@string/nh_sec_manual" />
+        <LinearLayout style="@style/Card">
+            <TextView android:id="@+id/nh_manual" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="13sp" android:lineSpacingExtra="3dp"
+                android:textColor="?android:attr/textColorPrimary" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginTop="10dp">
+                <Button android:id="@+id/nh_about_btn" style="@style/FlatButton" android:text="@string/nh_about_btn"
+                    android:layout_marginEnd="6dp" />
+                <Button android:id="@+id/nh_dev_btn" style="@style/FlatButton" android:text="@string/nh_dev_btn"
+                    android:layout_marginStart="6dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

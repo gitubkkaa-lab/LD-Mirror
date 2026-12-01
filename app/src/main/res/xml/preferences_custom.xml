@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Em ListPreference, "%s" é trocado pelo valor escolhido; o texto depois explica a opção. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="Perfis">
+        <Preference android:key="save_profile" android:title="💾 Salvar personalização"
+            android:summary="Guarda todos os ajustes abaixo com um nome. Depois você pode colocar o perfil na tela inicial em Configurações → Aba de modos (os modos padrão continuam guardados)." />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Ponto de partida">
+        <ListPreference android:key="custom_base" android:title="Começar a partir de…"
+            android:summary="Copia os valores de um modo padrão ou de um perfil salvo, para você ajustar a partir dele."
+            android:persistent="false"
+            android:entries="@array/base_names" android:entryValues="@array/base_values" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Imagem">
+        <ListPreference android:key="resolution" android:title="Resolução"
+            android:summary="%s\nQuantos pixels vão para a TV. Mais = imagem mais nítida, porém mais trabalho para o celular e para o cabo (mais chance de atraso em jogos pesados). Jogo: 720p · jogos pesados: 576p · filmes: 1080p."
+            android:defaultValue="720" android:entries="@array/res_names" android:entryValues="@array/res_values" />
+        <ListPreference android:key="fps" android:title="Quadros por segundo (fps)"
+            android:summary="%s\nQuantas imagens por segundo. 60 = movimento liso e menos atraso no controle; 30 = metade do trabalho, bom para filmes e celulares fracos. No cabo LD39/LD29 só 60 ou 30 ficam uniformes na TV (60 Hz): 45/50 são arredondados para 60."
+            android:defaultValue="60" android:entries="@array/fps_names" android:entryValues="@array/fps_values" />
+        <ListPreference android:key="bitrate" android:title="Taxa de bits (qualidade)"
+            android:summary="%s\nQuantidade de dados por segundo. Mais = menos borrão em movimento rápido, porém o cabo demora mais para decodificar. O cabo LD39/LD29 limita o máximo de cada resolução."
+            android:defaultValue="8000" android:entries="@array/bitrate_names" android:entryValues="@array/bitrate_values" />
+        <ListPreference android:key="bitrate_mode" android:title="Controle de taxa"
+            android:summary="%s\nCBR mantém o tamanho dos quadros parecido (atraso estável: melhor para jogos). VBR gasta mais dados nas cenas difíceis (mais qualidade: melhor para filmes)."
+            android:defaultValue="cbr" android:entries="@array/bmode_names" android:entryValues="@array/bmode_values" />
+        <ListPreference android:key="orientation" android:title="Orientação"
+            android:summary="%s\nNo cabo LD39/LD29 a imagem sempre segue o celular (deitado ou em pé) sem achatar. Em outros receptores, &quot;Sempre paisagem&quot; evita reiniciar o vídeo ao girar."
+            android:defaultValue="landscape" android:entries="@array/orient_names" android:entryValues="@array/orient_values" />
+        <ListPreference android:key="dpi_pct" android:title="Densidade na TV"
+            android:summary="%s\nTamanho dos elementos da interface no vídeo. Em geral deixe em 100."
+            android:defaultValue="100" android:entries="@array/dpi_names" android:entryValues="@array/dpi_values" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Codificação do vídeo">
+        <ListPreference android:key="codec" android:title="Codec"
+            android:summary="%s\nFormato de compressão. O cabo LD39/LD29 só aceita H.264 (o app força isso automaticamente nele)."
+            android:defaultValue="h264" android:entries="@array/codec_names" android:entryValues="@array/codec_values" />
+        <ListPreference android:key="profile" android:title="Perfil H.264 (outros receptores)"
+            android:summary="%s\nNível de recursos de compressão. Baseline é o mais rápido e compatível. No cabo LD39/LD29 vale a opção &quot;Perfil de vídeo no cabo&quot; mais abaixo."
+            android:defaultValue="baseline" android:entries="@array/profile_names" android:entryValues="@array/profile_values" />
+        <ListPreference android:key="iframe" android:title="Intervalo de quadro completo"
+            android:summary="%s\nDe quanto em quanto tempo vai uma imagem inteira (as outras só levam o que mudou). Menor = recupera mais rápido de falhas, porém mais picos de dados."
+            android:defaultValue="2" android:entries="@array/iframe_names" android:entryValues="@array/iframe_values" />
+        <SwitchPreference android:key="intra_refresh" android:title="Intra-refresh (anti-engasgo)"
+            android:summary="Em vez de mandar uma imagem inteira de uma vez (pico de dados = engasgo), renova uma faixa da tela a cada quadro. Fica mais liso e falhas somem sozinhas em ~0,5 s."
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Latência e desempenho">
+        <SwitchPreference android:key="low_latency" android:title="Modo baixa latência"
+            android:summary="Liga tudo que reduz atraso: codificador sem B-frames e sem segurar quadros, taxa constante e a escada automática que baixa resolução/fps quando o jogo pesa. Deixe ligado para jogos."
+            android:defaultValue="true" />
+        <SwitchPreference android:key="realtime_priority" android:title="Prioridade de tempo real"
+            android:summary="As partes do app que capturam e enviam o vídeo passam na frente de outras tarefas do celular. Reduz engasgos quando o jogo pesa."
+            android:defaultValue="true" />
+        <SwitchPreference android:key="max_clock" android:title="Codificador rápido"
+            android:summary="Codifica cada quadro com mais velocidade (clock máximo enquanto o celular está frio, folga de 2x quando esquenta). Menos ms de atraso, um pouco mais de bateria."
+            android:defaultValue="true" />
+        <SwitchPreference android:key="perf_hint" android:title="Núcleos rápidos (Android 12+)"
+            android:summary="Pede ao Android para rodar a captura e o envio nos núcleos mais fortes do processador."
+            android:defaultValue="true" />
+        <ListPreference android:key="queue_depth" android:title="Fila de quadros"
+            android:summary="%s\nQuantos quadros podem esperar para ir ao cabo. 1 = menor atraso (se o USB atrasar, o quadro é pulado). Mais = mais estável, porém mais atraso. Vale ao iniciar."
+            android:defaultValue="1" android:entries="@array/queue_names" android:entryValues="@array/queue_values" />
+        <SwitchPreference android:key="frame_pacing" android:title="Estabilizador de quadros"
+            android:summary="Envia cada quadro sempre no mesmo intervalo depois da captura (o tempo de codificar varia de quadro para quadro). O movimento fica uniforme na TV, sem trancos (ex.: setas do FNF, câmera). Custa no máximo alguns milissegundos e nunca segura quadro se já houver um mais novo."
+            android:defaultValue="true" />
+        <SwitchPreference android:key="adaptive_bitrate" android:title="Bitrate adaptativo"
+            android:summary="Baixa a qualidade por alguns instantes quando a cena fica pesada ou o cabo atrasa, e volta sozinho depois. Evita que o atraso acumule."
+            android:defaultValue="true" />
+        <ListPreference android:key="repeat_ms" android:title="Repetir quadro com a tela parada"
+            android:summary="%s\nCom a tela parada o celular não gera imagens novas; isto reenvia a última para a TV continuar atualizada (ex.: depois de uma falha)."
+            android:defaultValue="50" android:entries="@array/repeat_names" android:entryValues="@array/repeat_values" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="No cabo LD39 / LD29">
+        <ListPreference android:key="onebit_profile" android:title="Perfil de vídeo no cabo"
+            android:summary="%s\nMain/High comprimem melhor (mais nitidez pelo mesmo bitrate). Se o cabo não aceitar (ele reinicia ou cai logo no começo), o app volta para Baseline sozinho e avisa na tela inicial. Se aparecer tela verde, volte para Baseline."
+            android:defaultValue="baseline" android:entries="@array/ob_profile_names" android:entryValues="@array/ob_profile_values" />
+        <SwitchPreference android:key="fast_decode" android:title="Exibição imediata (sem buffer no cabo)"
+            android:summary="Avisa o decodificador do cabo que pode mostrar cada quadro assim que chega, em vez de segurar vários. Reduz o atraso do mouse/câmera."
+            android:defaultValue="true" />
+        <SwitchPreference android:key="ultra_latency" android:title="Latência ultra"
+            android:summary="Nunca deixa um quadro velho esperando: se já existe um mais novo, o antigo é pulado. Menos atraso em cenas pesadas. Só age com a fluidez &quot;Fluida&quot; (a imagem se corrige sozinha em ~0,5 s); na &quot;Clássica&quot; fica desligado para nunca congelar."
+            android:defaultValue="false" />
+        <ListPreference android:key="onebit_fps" android:title="FPS máximo no cabo"
+            android:summary="%s\nLimite de fps só para o cabo. &quot;Automático&quot; usa o fps do modo."
+            android:defaultValue="auto" android:entries="@array/ob_fps_names" android:entryValues="@array/ob_fps_values" />
+        <ListPreference android:key="onebit_flow" android:title="Fluidez nos modos de jogo"
+            android:summary="%s\nFluida = intra-refresh (sem picos). Clássica = imagem inteira periódica, igual ao app original."
+            android:defaultValue="smooth" android:entries="@array/flow_names" android:entryValues="@array/flow_values" />
+        <ListPreference android:key="onebit_gop" android:title="Quadro completo a cada"
+            android:summary="%s\nUsado no Cinema/Economia e no modo Clássica. Menor = a imagem se corrige mais rápido; maior = menos picos de dados."
+            android:defaultValue="2" android:entries="@array/ob_gop_names" android:entryValues="@array/ob_gop_values" />
+        <SwitchPreference android:key="onebit_smooth_key" android:title="Quadros completos mais leves"
+            android:summary="Deixa a imagem inteira periódica um pouco menor (quase imperceptível) para não causar engasgo no cabo. Só nos modos de jogo."
+            android:defaultValue="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true" android:padding="16dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/diagnostics" android:textSize="24sp" android:textStyle="bold"
+        android:paddingBottom="12dp" android:textColor="?android:attr/textColorPrimary" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginBottom="12dp">
+        <Button android:id="@+id/diag_refresh" style="@style/FlatButton" android:text="@string/refresh" android:layout_marginEnd="4dp" />
+        <Button android:id="@+id/diag_copy" style="@style/FlatButton" android:text="@string/copy" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" />
+        <Button android:id="@+id/diag_clear" style="@style/FlatButton" android:text="@string/clear_log" android:layout_marginStart="4dp" />
+    </LinearLayout>
+    <Button android:id="@+id/diag_scan" style="@style/FlatButton" android:layout_width="match_parent"
+        android:layout_weight="0" android:text="@string/scan" android:layout_marginBottom="12dp" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:background="@drawable/card" android:padding="12dp">
+        <TextView android:id="@+id/diag_text" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:fontFamily="monospace" android:textSize="12sp" android:textIsSelectable="true"
+            android:textColor="?android:attr/textColorPrimary" />
+    </ScrollView>
+</LinearLayout>
