@@ -1,0 +1,22 @@
+# Build / Gradle / IDE
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Arquivos locais desta máquina
+local.properties
+
+# Assinatura (NUNCA publicar)
+keystore/
+keystore.properties
+*.jks
+*.keystore
+
+# APKs gerados (publique pela aba Releases do GitHub)
+*.apk
+*.aab

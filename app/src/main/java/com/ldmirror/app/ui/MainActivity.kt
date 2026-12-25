@@ -31,7 +31,6 @@ class MainActivity : Activity() {
     private lateinit var statusSub: TextView
     private lateinit var statusExtra: TextView
     private lateinit var modeLabel: TextView
-    private lateinit var tipGreeting: TextView
     private lateinit var tipText: TextView
     private lateinit var statsText: TextView
     private var cableKind = CableDetector.Kind.NONE
@@ -81,7 +80,6 @@ class MainActivity : Activity() {
         statusSub = findViewById(R.id.status_sub)
         statusExtra = findViewById(R.id.status_extra)
         modeLabel = findViewById(R.id.mode_label)
-        tipGreeting = findViewById(R.id.tip_greeting)
         tipText = findViewById(R.id.tip_text)
         statsText = findViewById(R.id.stats)
 
@@ -239,19 +237,8 @@ class MainActivity : Activity() {
                     .show()
                 return
             }
-            CableDetector.Kind.NONE -> if (host.isEmpty()) {
-                AlertDialog.Builder(this)
-                    .setTitle(R.string.no_cable_title)
-                    .setMessage(R.string.no_cable_msg)
-                    .setPositiveButton(R.string.diagnostics) { _, _ -> startActivity(Intent(this, DiagnosticsActivity::class.java)) }
-                    .setNeutralButton(R.string.test_mode) { _, _ -> testMode = true; requestCapture() }
-                    .setNegativeButton(R.string.open_tethering) { _, _ ->
-                        runCatching { startActivity(Intent().setClassName("com.android.settings", "com.android.settings.TetherSettings")) }
-                            .onFailure { startActivity(Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS)) }
-                    }
-                    .show()
-                return
-            }
+            // sem cabo: não faz nada (o círculo fica desativado até o cabo ser conectado)
+            CableDetector.Kind.NONE -> if (host.isEmpty()) return
         }
         requestCapture()
     }
@@ -326,9 +313,15 @@ class MainActivity : Activity() {
                 statusTitle.setText(R.string.st_disconnected); statusSub.setText(R.string.st_plug) }
         }
         if (!running) statusExtra.text = if (cableKind != CableDetector.Kind.NONE && !starting) cableName else ""
+        // sem cabo e sem transmissão: o círculo fica apagado e não reage ao toque
+        val canTap = running || starting || cableKind != CableDetector.Kind.NONE ||
+            Presets.prefs(this).getString("net_host", "").orEmpty().isNotBlank()
+        circle.isEnabled = canTap
+        circle.isClickable = canTap
+        circle.alpha = if (canTap) 1f else 0.5f
     }
 
-    /** Saudação conforme a hora + dica (muda a cada ~12 s ou ao tocar). */
+    /** Dica em destaque (muda a cada ~12 s ou ao tocar). Avisos e erros aparecem no mesmo lugar. */
     private fun showTip(force: Boolean = false) {
         val now = System.nanoTime()
         if (!force && now - lastTipNs < 12_000_000_000L) return
@@ -336,25 +329,66 @@ class MainActivity : Activity() {
         lastTipNs = now
         val notice = MirrorState.notice
         if (notice.isNotEmpty()) {
-            tipGreeting.setText(R.string.tip_notice_title); tipText.text = notice
+            tipText.text = "✅ $notice"
             MirrorState.notice = ""   // mostra uma vez; a próxima dica volta ao normal
             return
         }
         val err = MirrorState.lastError
         if (!MirrorState.running && err.isNotEmpty()) {
-            tipGreeting.setText(R.string.tip_stopped_title); tipText.text = err; return
+            tipText.text = getString(R.string.tip_stopped, err); return
         }
+        tipText.text = nextTip()
+    }
+
+    // ---------- baralho de dicas ----------
+    private val tipBag = ArrayDeque<String>()
+    private var tipContext = ""
+    private var lastTip = ""
+
+    /**
+     * Próxima dica aleatória. Funciona como um baralho embaralhado: todas aparecem antes de
+     * alguma repetir, e nunca a mesma duas vezes seguidas. O baralho muda com o momento
+     * (modo, cabo conectado, transmitindo, hora do dia).
+     */
+    private fun nextTip(): String {
+        val mode = Presets.prefs(this).getString("mode", Presets.GAME) ?: Presets.GAME
         val h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-        val mode = Presets.prefs(this).getString("mode", Presets.GAME)
-        tipGreeting.text = getString(when {
-            mode == Presets.CINEMA -> R.string.greet_cinema
-            h in 5..11 -> R.string.greet_morning
-            h in 12..17 -> R.string.greet_afternoon
-            h in 18..23 -> R.string.greet_evening
-            else -> R.string.greet_night
-        })
-        val tips = resources.getStringArray(R.array.tips)
-        tipText.text = tips[Math.floorMod(tipIndex, tips.size)]
+        val ctxKey = "$mode|$cableKind|${MirrorState.running}|${h / 6}"
+        if (ctxKey != tipContext || tipBag.isEmpty()) {
+            tipContext = ctxKey
+            tipBag.clear()
+            tipBag.addAll(buildTipPool(mode, h).shuffled())
+        }
+        var t = tipBag.removeFirstOrNull() ?: return lastTip
+        if (t == lastTip && tipBag.isNotEmpty()) { tipBag.addLast(t); t = tipBag.removeFirst() }
+        lastTip = t
+        return t
+    }
+
+    /** Monta o baralho: dicas gerais + as que combinam com o modo e o estado (com mais peso). */
+    private fun buildTipPool(mode: String, hour: Int): List<String> {
+        fun a(id: Int) = resources.getStringArray(id).toList()
+        val pool = ArrayList<String>()
+        pool += a(R.array.tips_general); pool += a(R.array.tips_tv); pool += a(R.array.tips_features)
+        pool += a(R.array.tips_fun); pool += a(R.array.tips_cable)
+        val lowLatency = Presets.prefs(this).getBoolean("low_latency", true)
+        when {
+            mode == Presets.CINEMA || mode == Presets.SAVER -> repeat(2) { pool += a(R.array.tips_cinema) }
+            lowLatency -> repeat(2) { pool += a(R.array.tips_game) }
+            else -> { pool += a(R.array.tips_game); pool += a(R.array.tips_cinema) }
+        }
+        when {
+            MirrorState.running -> repeat(2) { pool += a(R.array.tips_live) }
+            cableKind == CableDetector.Kind.NONE -> repeat(3) { pool += a(R.array.tips_nocable) }
+        }
+        val greet = when (hour) {
+            in 5..11 -> R.array.tips_morning
+            in 12..17 -> R.array.tips_afternoon
+            in 18..23 -> R.array.tips_evening
+            else -> R.array.tips_night
+        }
+        repeat(2) { pool += a(greet) }
+        return pool
     }
 
     private fun updateStats() {

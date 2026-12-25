@@ -16,8 +16,8 @@ android {
         applicationId = "com.ldmirror.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 35
-        versionName = "3.0.1"
+        versionCode = 37
+        versionName = "3.0.3"
     }
 
     // Assinatura: lida do arquivo local keystore.properties (NÃO vai para o GitHub).

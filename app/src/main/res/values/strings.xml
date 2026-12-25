@@ -51,7 +51,7 @@
     <string name="show_details">Ver detalhes técnicos</string>
     <string name="hide_details">Esconder detalhes</string>
     <string name="st_disconnected">Não\nconectado</string>
-    <string name="st_plug">Conecte o cabo LD39/LD29\ne toque aqui</string>
+    <string name="st_plug">Conecte o cabo LD39/LD29</string>
     <string name="st_connected">Conectado</string>
     <string name="st_tap_start">Toque para começar</string>
     <string name="st_starting">Iniciando…</string>
@@ -62,6 +62,7 @@
     <string name="status_extra_fmt">%1$s · %2$.0f fps\n%3$.0f ms no celular</string>
     <string name="tip_stopped_title">A transmissão parou</string>
     <string name="tip_notice_title">Ajuste automático ✅</string>
+    <string name="tip_stopped">⚠️ A transmissão parou: %1$s</string>
     <string name="greet_morning">Bom dia! ☀️ Mais uma jogatina?</string>
     <string name="greet_afternoon">Boa tarde! 🎮 Bora jogar ou assistir algo?</string>
     <string name="greet_evening">Boa noite! 🍿 Hora do filme ou da partida?</string>
@@ -154,16 +155,99 @@
     <string name="refresh">Atualizar</string>
     <string name="copy">Copiar</string>
     <string name="clear_log">Limpar</string>
-    <string-array name="tips">
-        <item>Toque no círculo para começar ou parar o espelhamento.</item>
-        <item>Ative o \"Modo Jogo\" da sua TV: costuma cortar 30–100 ms de atraso.</item>
-        <item>🎮 Jogo = menos atraso · 🎬 Cinema = máxima qualidade para filmes.</item>
-        <item>Jogo pesado? O app baixa a resolução sozinho para não atrasar.</item>
-        <item>Toque segurado em \"Modo\" abre a Aba de modos para trocar pelos seus perfis.</item>
-        <item>Quer ver os milissegundos? Ligue o Medidor de latência nas Configurações (⚙️).</item>
-        <item>Tela cheia preenche a TV inteira, sem cortar nada. Fica em Configurações → TV.</item>
-        <item>Crie seu modo: Modo → ✏️ Personalizar → 💾 Salvar personalização.</item>
-        <item>Use um carregador de tomada bom no cabo LD39/LD29 para a imagem não falhar.</item>
-        <item>Notificações sumiram ao espelhar? Veja Configurações → TV → Notificações.</item>
+    <string-array name="tips_general">
+        <item>👆 Toque no círculo para começar ou parar o espelhamento.</item>
+        <item>🔄 Toque em \"Modo\" para trocar entre Jogo, Cinema e os seus perfis.</item>
+        <item>⚙️ A engrenagem no canto guarda tudo: TV, medidor, personalização e diagnóstico.</item>
+        <item>💡 Toque neste cartão para ver outra dica.</item>
+        <item>🔌 Pode parar e iniciar quantas vezes quiser: a conexão com o cabo fica pronta em segundo plano.</item>
+        <item>📱 Girou o celular? O vídeo se ajusta sozinho na TV, sem achatar.</item>
+        <item>🌙 Prefere tema claro ou escuro? Configurações → Aparência.</item>
+        <item>🩺 Algo estranho? Configurações → Diagnóstico → Copiar e envie o texto para análise.</item>
+    </string-array>
+    <string-array name="tips_game">
+        <item>🎮 No modo Jogo a fila é de 1 quadro: o que você faz aparece na TV o mais rápido possível.</item>
+        <item>⚡ Jogo muito pesado? Use o Jogo leve (576p): sobra mais força para o jogo.</item>
+        <item>🎯 Para menos atraso no mouse e na câmera, use 60 fps (modo Jogo) em vez de 30.</item>
+        <item>🧊 O app reduz a resolução sozinho quando o celular fica sobrecarregado e volta quando alivia.</item>
+        <item>🌡️ Celular quente perde desempenho. Tire a capinha grossa em sessões longas.</item>
+        <item>🕹️ Controle Bluetooth tem menos atraso que muitos controles por USB num hub.</item>
+        <item>🏁 Jogos de ritmo (como FNF) ficam mais estáveis com o \"Estabilizador de quadros\" ligado.</item>
+        <item>🧠 Latência ultra (Personalizar) pula quadros velhos em cenas pesadas. Bom para jogos competitivos.</item>
+        <item>🎮 Crie um perfil só para seu jogo favorito: ✏️ Personalizar → 💾 Salvar personalização.</item>
+        <item>🔋 Jogando por horas? Deixe o celular carregando. O app aguenta bem, a bateria agradece.</item>
+    </string-array>
+    <string-array name="tips_cinema">
+        <item>🎬 O Cinema usa 1080p com máxima qualidade: perfeito para filmes e séries.</item>
+        <item>🍿 No Cinema um pouco de atraso não importa, então o app guarda quadros extras para nunca engasgar.</item>
+        <item>📺 Vídeos em 24 fps? Experimente Resolução na TV → 1080p · 24 Hz para movimento mais natural.</item>
+        <item>🔊 Áudio fora de sincronia no filme? Procure \"Lip Sync\" ou \"Atraso de áudio\" na TV.</item>
+        <item>🌓 Assistindo à noite? Diminua o brilho do celular: a TV não é afetada.</item>
+        <item>📡 Alguns apps de streaming bloqueiam o espelhamento (tela preta). É proteção do próprio app de vídeo.</item>
+    </string-array>
+    <string-array name="tips_tv">
+        <item>📺 Ative o \"Modo Jogo\" da TV: costuma cortar 30 a 100 ms de atraso.</item>
+        <item>🖥️ Em algumas TVs, renomear a entrada HDMI para \"PC\" desliga o processamento extra.</item>
+        <item>✨ Desligue a suavização de movimento da TV (Motion Plus, TruMotion, MEMC) para jogar.</item>
+        <item>⛶ Tela cheia preenche a TV inteira sem cortar nada: Configurações → TV.</item>
+        <item>🔢 Escolha a resolução que vai para a TV em Configurações → TV → Resolução na TV.</item>
+        <item>🟢 Entrada HDMI marcada como \"Game\" ou \"4K@120\" costuma ter menos atraso.</item>
+        <item>🧾 Sabe o atraso da sua TV? Informe em Configurações → TV para o medidor separar Cabo e TV.</item>
+    </string-array>
+    <string-array name="tips_cable">
+        <item>🔌 Use um carregador de tomada bom (5V/2A) no cabo LD39/LD29 para a imagem não falhar.</item>
+        <item>🧲 Mau contato no conector USB causa quedas. Encaixe bem o cabo no celular.</item>
+        <item>🔁 O cabo caiu? O app tenta reconectar sozinho por até 60 s sem pedir permissão de novo.</item>
+        <item>📋 Na primeira vez, marque \"Usar sempre\" no aviso do cabo: as próximas conexões ficam automáticas.</item>
+        <item>🧰 Hub OTG com teclado ou mouse? O app ignora os periféricos e acha o cabo sozinho.</item>
+    </string-array>
+    <string-array name="tips_features">
+        <item>⏱️ Quer ver os milissegundos? Ligue o Medidor de latência em Configurações → Atalhos.</item>
+        <item>📷 Calibre com a câmera para o medidor mostrar o atraso total até a TV.</item>
+        <item>⭐ Troque os 5 modos da tela inicial pelos seus perfis: Configurações → Aba de modos.</item>
+        <item>👆 Toque segurado em \"Modo\" abre direto a Aba de modos.</item>
+        <item>🔔 Notificações sumiram ao espelhar? Configurações → TV → Notificações tem as soluções.</item>
+        <item>🧪 Perfil Main/High dá mais nitidez. Se o cabo não aceitar, o app volta para Baseline sozinho.</item>
+        <item>⚡ \"Exibição imediata\" faz o cabo mostrar cada quadro assim que chega, sem segurar vários.</item>
+        <item>📊 \"Ver detalhes técnicos\" mostra fps, Mbps, quadros descartados e o tempo de envio.</item>
+        <item>🔄 Trocou o modo durante a transmissão? Ele vale na hora, sem parar o espelhamento.</item>
+    </string-array>
+    <string-array name="tips_fun">
+        <item>🤓 Curiosidade: cada quadro leva cerca de 16 ms a 60 fps.</item>
+        <item>🧩 Curiosidade: o vídeo vai em H.264, o mesmo formato de muitos canais de TV.</item>
+        <item>🚀 Curiosidade: a tela vai direto da GPU para o codificador do celular, sem passar pela CPU.</item>
+        <item>📦 Curiosidade: o LD Mirror inteiro tem menos de 200 KB.</item>
+        <item>🎨 Curiosidade: a tela cheia é esticada pela GPU em menos de 1 ms por quadro.</item>
+        <item>🔬 Curiosidade: o app mede o atraso de cada quadro, da captura até o cabo.</item>
+    </string-array>
+    <string-array name="tips_nocable">
+        <item>🔌 Conecte o cabo LD39/LD29 no celular e na TV para começar.</item>
+        <item>⚡ O cabo precisa de energia: ligue o USB de alimentação dele num carregador de tomada.</item>
+        <item>📺 Coloque a TV na entrada HDMI onde o cabo está ligado.</item>
+        <item>⏳ Assim que o cabo for detectado, o círculo acende sozinho.</item>
+        <item>🔍 Não detectou? Desconecte e conecte de novo o cabo, com ele já ligado na energia.</item>
+    </string-array>
+    <string-array name="tips_live">
+        <item>🟢 Transmitindo! Abra o seu jogo ou app: tudo aparece na TV.</item>
+        <item>📉 O \"ms no celular\" no círculo mostra o atraso do lado do celular, ao vivo.</item>
+        <item>🔄 Pode trocar o modo agora mesmo: ele vale na hora, sem parar.</item>
+        <item>🛑 Para parar, toque no círculo ou use o botão \"Parar\" na notificação.</item>
+        <item>🎮 Dica rápida: feche apps em segundo plano para o jogo e o espelhamento rodarem soltos.</item>
+    </string-array>
+    <string-array name="tips_morning">
+        <item>☀️ Bom dia! Mais uma jogatina?</item>
+        <item>☕ Bom dia! Café e uma partida rápida?</item>
+    </string-array>
+    <string-array name="tips_afternoon">
+        <item>🎮 Boa tarde! Bora jogar ou assistir algo?</item>
+        <item>🌤️ Boa tarde! Que tal uma sessão de jogo?</item>
+    </string-array>
+    <string-array name="tips_evening">
+        <item>🍿 Boa noite! Hora do filme ou da partida?</item>
+        <item>🌆 Boa noite! Sofá, TV e um bom jogo.</item>
+    </string-array>
+    <string-array name="tips_night">
+        <item>🌙 Madrugada gamer? Bora!</item>
+        <item>🦉 Ainda acordado? Só mais uma partida…</item>
     </string-array>
 </resources>

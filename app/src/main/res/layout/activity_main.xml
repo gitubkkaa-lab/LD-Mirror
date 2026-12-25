@@ -41,12 +41,9 @@
             <!-- Dicas / falas -->
             <LinearLayout android:id="@+id/tip_card" style="@style/Card" android:layout_marginTop="20dp"
                 android:minHeight="150dp" android:gravity="center" android:clickable="true" android:focusable="true">
-                <TextView android:id="@+id/tip_greeting" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:gravity="center" android:textSize="18sp" android:textStyle="bold"
-                    android:textColor="?android:attr/textColorPrimary" />
                 <TextView android:id="@+id/tip_text" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:gravity="center" android:textSize="14sp" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp"
-                    android:textColor="?attr/textSecondary" />
+                    android:gravity="center" android:textSize="20sp" android:textStyle="bold" android:lineSpacingExtra="4dp"
+                    android:textColor="?android:attr/textColorPrimary" />
             </LinearLayout>
 
             <!-- Detalhes técnicos (escondidos por padrão) -->
